@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SumiSR · Версии моделей</title><link rel="stylesheet" href="/style.css?v=steps1">
+<script src="/app.js?v=steps1" defer></script></head>
+<body>
+<header><svg width="37" height="37" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 13 18 5l15 8-15 8zM3 19l15 8 15-8M3 25l15 8 15-8"/></svg>
+<h1>Sumi<span>SR</span></h1></header>
+<main><section><fieldset id="settings">
+<div class="row"><strong>Исходник</strong><button class="link" id="pick">Выбрать файл</button></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<button id="drop">Перетащите изображение<br>или вставьте через Ctrl + V</button>
+<p id="source">PNG, JPEG или WebP · до 12 Мп</p>
+<div class="row"><label for="model">Модель</label><button type="button" class="link" id="help">Какую выбрать?</button></div>
+<div class="row modelPicker">
+  <select id="model" disabled></select>
+  <button type="button" id="refreshModels" aria-label="Обновить список моделей" title="Обновить список моделей">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg>
+  </button>
+</div>
+<p id="modelNotice" role="status" hidden></p>
+<div class="switch" id="modes"><button class="on" id="scale">Масштаб</button><button id="pixels">Разрешение</button></div>
+<div id="factors"><div class="row"><label for="factor">Увеличение</label><output id="times">×2</output></div>
+<input type="range" min="1" max="4" value="2" step="0.1" id="factor"></div>
+<div id="sizes" hidden><div class="row">
+<label>Ширина, px<input type="number" id="width" min="1"></label>
+<label>Высота, px<input type="number" id="height" min="1"></label></div>
+<label class="lock"><input type="checkbox" checked id="lock">Сохранять пропорции</label></div>
+<div class="finish">
+  <div class="row"><label class="lock"><input id="enhance" type="checkbox" checked><strong>Чистые линии</strong></label>
+  <button class="link" id="defaults">Сбросить</button></div>
+  <div class="control"><div class="row"><label for="clean">Очистка от шума</label><output id="cleanValue" for="clean">40%</output></div>
+  <input id="clean" type="range" min="0" max="100" value="40"></div>
+  <div class="control"><div class="row"><label for="sharp">Чёткость линий</label><output id="sharpValue" for="sharp">50%</output></div>
+  <input id="sharp" type="range" min="0" max="100" value="50"></div>
+</div>
+<div id="target">Загрузите изображение</div>
+<button class="primary" id="run" disabled>Обработать</button>
+</fieldset></section>
+<section class="right">
+<div class="row head"><strong id="pairTitle">До / После</strong>
+<label id="compare" hidden>Слева <select id="left"><option value="source">Исходник</option></select></label>
+<div class="tools">
+<button id="less" aria-label="Уменьшить">−</button><button id="reset" title="По размеру окна">Вписать</button>
+<button id="actual" title="Один пиксель результата на один пиксель экрана">1:1</button>
+<button id="more" aria-label="Увеличить">+</button><button id="full" aria-label="На весь экран">⛶</button>
+</div></div>
+<div id="view">
+<div id="blank">Здесь появится изображение</div>
+<div id="original" class="layer"><img alt="" draggable="false"></div>
+<div id="result" class="layer" hidden><img alt="" draggable="false"></div>
+<div id="divider" role="slider" aria-label="Разделитель" tabindex="0" hidden><b>‹ ›</b></div>
+<div id="tags" hidden><span id="leftTag">Исходник</span><span id="rightTag">Результат</span></div>
+<button id="exit">Выйти из полноэкранного режима</button>
+<div id="wait" hidden><i></i><span id="timer"></span></div>
+</div>
+<p id="status" role="status">Колесо мыши — масштаб · ЛКМ — перемещение · Двойной щелчок — сброс</p>
+<div class="row download">
+<div id="formats" class="switch"><button data-ext="png" class="on">PNG</button><button data-ext="jpg">JPEG</button><button data-ext="webp">WebP</button></div>
+<button id="save" class="primary" disabled>Скачать результат</button></div>
+<p id="hint">PNG сохраняет прозрачность и детали без потерь.</p>
+</section></main>
+<dialog id="guide"><div class="row"><h2>Какую модель выбрать?</h2><button id="close" aria-label="Закрыть">×</button></div>
+<h3>Sumi Lite</h3>
+<p>Компактная модель, обученная на синтетических штрихах и заливках. Работает на процессоре. Попробуйте её сразу на небольшом рисунке.</p>
+<h3>Sumi-6 по шагам</h3>
+<p>Число рядом с именем запуска показывает, сколько шагов прошла сеть. Копии сохраняются на шаге 1 000, каждые 5 000 шагов и при достижении цели обучения. Нажмите кнопку обновления рядом со списком, чтобы увидеть новые версии.</p>
+<p>У варианта best наименьшая ошибка на проверочных примерах. Вариант latest показывает последнее сохранение. Оба меняются по мере обучения.</p>
+<p>Обе модели строят результат ×4. Для меньшего масштаба он уменьшается до выбранного размера.</p>
+<h3>Как сравнить версии</h3>
+<p>Обработайте картинку, выберите другую модель и примените изменения. Оставьте размер и фильтры прежними. Потяните разделитель, чтобы сравнить предыдущий и новый результат. В меню «Слева» можно вернуть исходник.</p>
+<h3>Чистые линии</h3>
+<p>Очистка сглаживает шум и неровности вдоль штрихов. Чёткость усиливает границы. Если пропала штриховка, уменьшите очистку. Если края выглядят грубо, уменьшите чёткость.</p>
+<p>При ×1 размер сохранится. Для сравнения после обработки выберите слева «Без фильтров». Справа останется результат с вашими настройками.</p>
+</dialog>
+</body></html>
